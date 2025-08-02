@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:frontend/features/auth/pages/login_page.dart';
 
 class SignupPage extends StatefulWidget {
+  static route() => MaterialPageRoute(builder: (context) => const SignupPage());
   const SignupPage({super.key});
 
   @override
@@ -38,7 +40,7 @@ class _SignupPageState extends State<SignupPage> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               const Text(
-                'SIGN UP',
+                'Sign Up',
                 style: TextStyle(fontSize: 50, fontWeight: FontWeight.bold),
               ),
 
@@ -88,23 +90,27 @@ class _SignupPageState extends State<SignupPage> {
               ElevatedButton(
                 onPressed: signUp,
                 child: Text(
-                  'Sign Up',
+                  'SIGN UP',
                   style: TextStyle(color: Colors.white, fontSize: 16),
                 ),
               ),
 
               const SizedBox(height: 20),
 
-              RichText(
-                text: TextSpan(
-                  text: 'Already have an account? ',
-                  style: Theme.of(context).textTheme.titleMedium,
-                  children: [
-                    TextSpan(
-                      text: 'Sign In',
-                      style: TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                  ],
+              GestureDetector(
+                onTap: () =>
+                    Navigator.of(context).pushReplacement(LoginPage.route()),
+                child: RichText(
+                  text: TextSpan(
+                    text: 'Already have an account? ',
+                    style: Theme.of(context).textTheme.titleMedium,
+                    children: [
+                      TextSpan(
+                        text: 'Sign In',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],
